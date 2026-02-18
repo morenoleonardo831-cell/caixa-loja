@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Moreno Móveis — Caixa (por valor)</title>
+
+  <style>
+    :root{
+      --orange:#ff9800;
+      --orange2:#ffb300;
+      --bg:#0b0f14;
+      --text:#f3f6ff;
+      --muted:#a7b0c0;
+      --line:rgba(255,255,255,.10);
+      --ok:#2ecc71;
+      --bad:#ff5d5d;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius:18px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 20% 0%, rgba(255,152,0,.16), transparent 60%),
+        radial-gradient(900px 500px at 80% 10%, rgba(255,179,0,.10), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      min-height:100vh;
+    }
+    header{
+      padding:20px 16px 8px;
+      max-width:1180px;
+      margin:0 auto;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .brand{ display:flex; gap:12px; align-items:center; }
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background: linear-gradient(135deg, var(--orange), var(--orange2));
+      display:grid; place-items:center;
+      box-shadow: var(--shadow);
+      font-weight:900;
+      color:#1b140b;
+      letter-spacing:.5px;
+    }
+    h1{ font-size:18px; margin:0; }
+    .sub{ margin:2px 0 0; color:var(--muted); font-size:13px; }
+    .actions{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    button{
+      border:0; cursor:pointer;
+      border-radius:14px;
+      padding:10px 12px;
+      font-weight:800;
+      background: rgba(255,255,255,.08);
+      color:var(--text);
+      border:1px solid var(--line);
+    }
+    button.primary{
+      background: linear-gradient(135deg, var(--orange), var(--orange2));
+      color:#1b140b;
+      border:0;
+    }
+    button.danger{
+      background: rgba(255,93,93,.15);
+      border:1px solid rgba(255,93,93,.35);
+    }
+    button.ok{
+      background: rgba(46,204,113,.14);
+      border:1px solid rgba(46,204,113,.45);
+    }
+    main{
+      max-width:1180px;
+      margin:0 auto;
+      padding:10px 16px 28px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+    }
+    @media (max-width: 980px){ main{ grid-template-columns: 1fr; } }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:14px 14px 10px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px; flex-wrap:wrap;
+      background: rgba(0,0,0,.12);
+      border-bottom:1px solid var(--line);
+    }
+    .card .hd h2{ margin:0; font-size:15px; }
+    .card .bd{ padding:14px; }
+
+    .row{
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+      padding:10px 10px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background: rgba(0,0,0,.10);
+    }
+    .left{ display:flex; flex-direction:column; gap:2px; min-width: 180px; }
+    .tag{ font-weight:900; }
+    .muted{ color:var(--muted); font-size:12px; }
+
+    input, textarea{
+      width:180px;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline:none;
+      font: inherit;
+    }
+    textarea{ width:100%; min-height:80px; resize:vertical; }
+    .inline{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .inline .wide{ width: 240px; }
+
+    .sumline{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      margin-top:12px;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      padding:8px 10px;
+      border-radius:999px;
+      font-weight:900;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+    }
+    .pill.ok{ border-color: rgba(46,204,113,.55); background: rgba(46,204,113,.12); }
+    .pill.bad{ border-color: rgba(255,93,93,.55); background: rgba(255,93,93,.12); }
+
+    .list{ display:flex; flex-direction:column; gap:10px; }
+    .mini{ font-size:12px; color:var(--muted); }
+
+    .saidaItem{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      padding:10px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.10);
+    }
+    .saidaItem .desc{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+    .saidaItem .desc b{
+      font-size:13px;
+      overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+      max-width: 360px;
+    }
+    .saidaItem .amt{ font-weight:900; white-space:nowrap; }
+    .smallbtn{ padding:7px 10px; border-radius:12px; font-size:12px; font-weight:900; }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.10);
+    }
+    th, td{
+      padding:10px;
+      border-bottom:1px solid rgba(255,255,255,.07);
+      text-align:left;
+      font-size:13px;
+    }
+    th{ color:var(--muted); font-weight:900; background: rgba(0,0,0,.10); }
+    tr:last-child td{ border-bottom:none; }
+    .td-actions{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+
+    footer{
+      max-width:1180px; margin:0 auto; padding:0 16px 24px;
+      color:var(--muted); font-size:12px;
+    }
+
+    /* PRINT */
+    #printArea{ display:none; }
+    @media print{
+      header, main, footer{ display:none !important; }
+      #printArea{
+        display:block !important;
+        padding:18px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      }
+      .p-title{ font-weight:900; font-size:16px; margin-bottom:8px; }
+      .p-sub{ font-size:12px; margin-bottom:12px; }
+      .p-box{ border:1px solid #ddd; padding:12px; border-radius:10px; }
+      .p-row{ display:flex; justify-content:space-between; gap:12px; margin:6px 0; }
+      .p-hr{ border-top:1px dashed #bbb; margin:10px 0; }
+      .p-ok{ font-weight:900; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">MM</div>
+      <div>
+        <h1>Moreno Móveis — Caixa</h1>
+        <div class="sub">Digite o valor total por nota e por moeda • Saídas • Conferência automática</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="btnRecalcular">Recalcular</button>
+      <button class="ok" id="btnFechar">Fechar caixa</button>
+      <button id="btnImprimirAgora">Imprimir fechamento</button>
+      <button id="btnSalvar">Salvar agora</button>
+      <button class="danger" id="btnZerar">Zerar tudo</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ESQUERDA -->
+    <section class="card">
+      <div class="hd">
+        <h2>1) Dinheiro físico (por VALOR)</h2>
+        <span class="mini">Você digita “quanto deu” em cada tipo</span>
+      </div>
+      <div class="bd">
+
+        <!-- DADOS -->
+        <div class="card" style="box-shadow:none;">
+          <div class="hd">
+            <h2>Dados do fechamento</h2>
+            <span class="mini">Data / Operador / Observações</span>
+          </div>
+          <div class="bd">
+            <div class="inline">
+              <div class="row" style="flex:1;">
+                <div class="left">
+                  <span class="tag">Data</span>
+                  <span class="muted">Data do fechamento</span>
+                </div>
+                <input id="dataFechamento" type="date" />
+              </div>
+              <div class="row" style="flex:1;">
+                <div class="left">
+                  <span class="tag">Operador</span>
+                  <span class="muted">Quem está fechando</span>
+                </div>
+                <input id="operador" placeholder="Ex.: Leonardo" />
+              </div>
+            </div>
+            <div style="margin-top:12px;">
+              <div class="mini" style="margin-bottom:6px;">Observações (opcional)</div>
+              <textarea id="obs" placeholder="Ex.: sangria, troco reposto, ajuste de centavos..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOTAS (VALOR) -->
+        <div class="card" style="box-shadow:none; margin-top:12px;">
+          <div class="hd">
+            <h2>Notas (digite o VALOR total)</h2>
+            <span class="mini">R$ 20 • 10 • 5 • 2</span>
+          </div>
+          <div class="bd">
+            <div class="list" id="notasValorBox"></div>
+          </div>
+        </div>
+
+        <!-- MOEDAS (VALOR) -->
+        <div class="card" style="box-shadow:none; margin-top:12px;">
+          <div class="hd">
+            <h2>Moedas (digite o VALOR total de cada moeda)</h2>
+            <span class="mini">R$ 1 • 0,50 • 0,25 • 0,10 • 0,05 • 0,01</span>
+          </div>
+          <div class="bd">
+            <div class="list" id="moedasValorBox"></div>
+          </div>
+        </div>
+
+        <!-- VALORES SEPARADOS -->
+        <div class="card" style="box-shadow:none; margin-top:12px;">
+          <div class="hd">
+            <h2>Valores maiores separados</h2>
+            <div class="inline">
+              <button id="btnAddSeparado">+ Adicionar valor</button>
+            </div>
+          </div>
+          <div class="bd">
+            <div class="list" id="separadosBox"></div>
+            <div class="mini" style="margin-top:8px;">
+              Aqui você coloca valores “fechados” separados (ex.: R$ 2.000, R$ 1.000…).
+            </div>
+          </div>
+        </div>
+
+        <div class="sumline">
+          <strong>Soma do dinheiro (físico)</strong>
+          <span class="pill" id="totalDinheiro">R$ 0,00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIREITA -->
+    <aside class="card">
+      <div class="hd">
+        <h2>2) Saídas + 3) Conferência + 4) Histórico</h2>
+        <span class="mini">Fechamento completo</span>
+      </div>
+      <div class="bd">
+
+        <!-- SAÍDAS -->
+        <div class="card" style="box-shadow:none;">
+          <div class="hd">
+            <h2>Saídas do caixa</h2>
+            <div class="inline">
+              <button id="btnLimparSaidas" class="danger">Limpar saídas</button>
+            </div>
+          </div>
+          <div class="bd">
+            <div class="inline" style="margin-bottom:10px;">
+              <input class="wide" id="saidaDesc" placeholder="Descrição (opcional)" />
+              <input id="saidaValor" type="number" step="0.01" min="0" placeholder="Valor (R$)" />
+              <button class="primary" id="btnAddSaida">Adicionar</button>
+            </div>
+
+            <div class="list" id="saidasLista"></div>
+
+            <div class="sumline">
+              <strong>Total de saídas</strong>
+              <span class="pill" id="totalSaidas">R$ 0,00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CAIXA DO SISTEMA -->
+        <div class="card" style="box-shadow:none; margin-top:12px;">
+          <div class="hd">
+            <h2>Valor do caixa (sistema/relatório)</h2>
+            <span class="mini">Total do PDV antes de descontar saídas</span>
+          </div>
+          <div class="bd">
+            <div class="row">
+              <div class="left">
+                <span class="tag">Caixa do sistema</span>
+                <span class="muted">Digite o total do caixa (sistema)</span>
+              </div>
+              <input id="caixaSistema" type="number" step="0.01" min="0" placeholder="R$" />
+            </div>
+
+            <div class="sumline">
+              <strong>Caixa do sistema − saídas</strong>
+              <span class="pill" id="caixaMenosSaidas">R$ 0,00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONFERÊNCIA -->
+        <div class="card" style="box-shadow:none; margin-top:12px;">
+          <div class="hd">
+            <h2>Conferência (tem que bater)</h2>
+            <span class="mini">Dinheiro físico ⇄ (sistema − saídas)</span>
+          </div>
+          <div class="bd">
+            <div class="sumline">
+              <strong>Status</strong>
+              <span class="pill" id="status">Aguardando…</span>
+            </div>
+            <div class="sumline">
+              <strong>Diferença</strong>
+              <span class="pill" id="diferenca">R$ 0,00</span>
+            </div>
+
+            <div class="inline" style="margin-top:10px;">
+              <button class="ok" id="btnFechar2">Fechar caixa (salvar)</button>
+              <button id="btnImprimirAgora2">Imprimir fechamento</button>
+              <button id="btnExportar">Exportar histórico (JSON)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- HISTÓRICO -->
+        <div class="card" style="box-shadow:none; margin-top:12px;">
+          <div class="hd">
+            <h2>Histórico de fechamentos</h2>
+            <span class="mini">Salvos neste navegador</span>
+          </div>
+          <div class="bd">
+            <div id="histEmpty" class="mini">Nenhum fechamento salvo ainda.</div>
+            <div id="histTableWrap" style="display:none;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Operador</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="histBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Moreno Móveis • Caixa offline • Dados salvos só neste navegador (localStorage).
+  </footer>
+
+  <div id="printArea"></div>
+
+  <script>
+    // =========================
+    // CONFIG
+    // =========================
+    const STORAGE_KEY = "moreno_moveis_caixa_por_valor_v2";
+    const HIST_KEY = "moreno_moveis_caixa_hist_por_valor_v2";
+
+    const NOTAS = [20, 10, 5, 2];
+    const MOEDAS = [1, 0.50, 0.25, 0.10, 0.05, 0.01];
+
+    const SEPARADOS_DEFAULT = [
+      { label: "R$ 2.000 separado", valor: 0 },
+      { label: "R$ 1.000 separado", valor: 0 }
+    ];
+
+    // =========================
+    // HELPERS
+    // =========================
+    const brl = (v) => (isFinite(v)? v:0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+    const num = (v) => {
+      const n = parseFloat(v);
+      return isFinite(n) ? n : 0;
+    };
+    const todayLocalISODate = () => {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth()+1).padStart(2,"0");
+      const dd = String(d.getDate()).padStart(2,"0");
+      return `${yyyy}-${mm}-${dd}`;
+    };
+    const uid = () => "F" + Math.random().toString(16).slice(2) + Date.now().toString(16);
+    const nowISO = () => new Date().toISOString();
+    const safeJSONParse = (raw, fallback) => { try{ return JSON.parse(raw) ?? fallback; }catch(e){ return fallback; } };
+
+    function escapeHTML(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    // =========================
+    // STATE
+    // =========================
+    let state = {
+      notasValor: {},   // {20: valorTotal, 10: valorTotal...}
+      moedasValor: {},  // {1: valorTotal, 0.5: valorTotal...}
+      separados: [],    // [{label, valor}] -> valor total digitado
+      saidas: [],       // [{desc, valor}]
+      caixaSistema: 0,
+      dataFechamento: "",
+      operador: "",
+      obs: ""
+    };
+
+    // =========================
+    // ELEMENTOS
+    // =========================
+    const notasValorBox = document.getElementById("notasValorBox");
+    const moedasValorBox = document.getElementById("moedasValorBox");
+    const separadosBox = document.getElementById("separadosBox");
+
+    const totalDinheiroEl = document.getElementById("totalDinheiro");
+    const totalSaidasEl = document.getElementById("totalSaidas");
+    const caixaSistemaEl = document.getElementById("caixaSistema");
+    const caixaMenosSaidasEl = document.getElementById("caixaMenosSaidas");
+    const statusEl = document.getElementById("status");
+    const diferencaEl = document.getElementById("diferenca");
+
+    const saidaDescEl = document.getElementById("saidaDesc");
+    const saidaValorEl = document.getElementById("saidaValor");
+    const saidasListaEl = document.getElementById("saidasLista");
+
+    const dataFechamentoEl = document.getElementById("dataFechamento");
+    const operadorEl = document.getElementById("operador");
+    const obsEl = document.getElementById("obs");
+
+    const printArea = document.getElementById("printArea");
+
+    const histEmpty = document.getElementById("histEmpty");
+    const histTableWrap = document.getElementById("histTableWrap");
+    const histBody = document.getElementById("histBody");
+
+    // =========================
+    // RENDER
+    // =========================
+    function makeValorRow(titulo, subtitulo, key, objRef){
+      const row = document.createElement("div");
+      row.className = "row";
+
+      const left = document.createElement("div");
+      left.className = "left";
+      left.innerHTML = `<span class="tag">${titulo}</span><span class="muted">${subtitulo}</span>`;
+
+      const inp = document.createElement("input");
+      inp.type = "number";
+      inp.step = "0.01";
+      inp.min = "0";
+      inp.placeholder = "R$";
+      inp.value = (objRef[key] ?? 0) ? objRef[key] : "";
+
+      inp.addEventListener("input", () => {
+        objRef[key] = num(inp.value);
+        save();
+        recalc();
+      });
+
+      row.appendChild(left);
+      row.appendChild(inp);
+      return row;
+    }
+
+    function renderNotasValor(){
+      notasValorBox.innerHTML = "";
+      NOTAS.forEach(v => {
+        const key = String(v);
+        if (state.notasValor[key] == null) state.notasValor[key] = 0;
+
+        notasValorBox.appendChild(
+          makeValorRow(
+            `Notas de R$ ${v}`,
+            `Digite o total que deu nessas notas`,
+            key,
+            state.notasValor
+          )
+        );
+      });
+    }
+
+    function renderMoedasValor(){
+      moedasValorBox.innerHTML = "";
+      MOEDAS.forEach(v => {
+        const key = String(v);
+        if (state.moedasValor[key] == null) state.moedasValor[key] = 0;
+
+        const rotulo = (v === 1) ? "1,00" : v.toFixed(2).replace(".", ",");
+        moedasValorBox.appendChild(
+          makeValorRow(
+            `Moedas de R$ ${rotulo}`,
+            `Digite o total que deu nessas moedas`,
+            key,
+            state.moedasValor
+          )
+        );
+      });
+    }
+
+    function renderSeparados(){
+      separadosBox.innerHTML = "";
+
+      if (!state.separados.length){
+        const empty = document.createElement("div");
+        empty.className = "mini";
+        empty.textContent = "Nenhum valor separado. Clique em “Adicionar valor”.";
+        separadosBox.appendChild(empty);
+        return;
+      }
+
+      state.separados.forEach((it, idx) => {
+        const row = document.createElement("div");
+        row.className = "row";
+
+        const left = document.createElement("div");
+        left.className = "left";
+        left.innerHTML = `<span class="tag">${escapeHTML(it.label || "Valor separado")}</span><span class="muted">Digite o total desse valor</span>`;
+
+        const inp = document.createElement("input");
+        inp.type = "number";
+        inp.step = "0.01";
+        inp.min = "0";
+        inp.placeholder = "R$";
+        inp.value = (it.valor ?? 0) ? it.valor : "";
+
+        inp.addEventListener("input", () => {
+          state.separados[idx].valor = num(inp.value);
+          save();
+          recalc();
+        });
+
+        const del = document.createElement("button");
+        del.className = "danger smallbtn";
+        del.textContent = "Remover";
+        del.addEventListener("click", () => {
+          state.separados.splice(idx, 1);
+          save();
+          renderSeparados();
+          recalc();
+        });
+
+        row.appendChild(left);
+        row.appendChild(inp);
+        row.appendChild(del);
+        separadosBox.appendChild(row);
+      });
+    }
+
+    function renderSaidas(){
+      saidasListaEl.innerHTML = "";
+      if (!state.saidas.length){
+        const empty = document.createElement("div");
+        empty.className = "mini";
+        empty.textContent = "Nenhuma saída lançada ainda.";
+        saidasListaEl.appendChild(empty);
+        return;
+      }
+
+      state.saidas.forEach((s, idx) => {
+        const item = document.createElement("div");
+        item.className = "saidaItem";
+
+        const desc = document.createElement("div");
+        desc.className = "desc";
+        desc.innerHTML = `
+          <b>${(s.desc && s.desc.trim()) ? escapeHTML(s.desc.trim()) : "Saída #" + (idx+1)}</b>
+          <span class="muted">Lançamento ${idx+1}</span>
+        `;
+
+        const right = document.createElement("div");
+        right.className = "inline";
+
+        const amt = document.createElement("div");
+        amt.className = "amt";
+        amt.textContent = brl(s.valor);
+
+        const del = document.createElement("button");
+        del.className = "danger smallbtn";
+        del.textContent = "Excluir";
+        del.addEventListener("click", () => {
+          state.saidas.splice(idx, 1);
+          save();
+          renderSaidas();
+          recalc();
+        });
+
+        right.appendChild(amt);
+        right.appendChild(del);
+
+        item.appendChild(desc);
+        item.appendChild(right);
+        saidasListaEl.appendChild(item);
+      });
+    }
+
+    // =========================
+    // CALC
+    // =========================
+    function calcTotalDinheiro(){
+      let total = 0;
+
+      for (const v of NOTAS){
+        total += num(state.notasValor[String(v)]);
+      }
+      for (const v of MOEDAS){
+        total += num(state.moedasValor[String(v)]);
+      }
+      for (const it of state.separados){
+        total += num(it.valor);
+      }
+
+      return Math.round(total * 100) / 100;
+    }
+
+    function calcTotalSaidas(){
+      let t = 0;
+      for (const s of state.saidas) t += num(s.valor);
+      return Math.round(t * 100) / 100;
+    }
+
+    function getConferencia(){
+      const totalDinheiro = calcTotalDinheiro();
+      const totalSaidas = calcTotalSaidas();
+      const caixaSistema = num(state.caixaSistema);
+      const caixaMenosSaidas = Math.round((caixaSistema - totalSaidas) * 100) / 100;
+      const diff = Math.round((totalDinheiro - caixaMenosSaidas) * 100) / 100;
+      const ok = Math.abs(diff) < 0.01;
+      return { totalDinheiro, totalSaidas, caixaSistema, caixaMenosSaidas, diff, ok };
+    }
+
+    function recalc(){
+      const { totalDinheiro, totalSaidas, caixaSistema, caixaMenosSaidas, diff, ok } = getConferencia();
+
+      totalDinheiroEl.textContent = brl(totalDinheiro);
+      totalSaidasEl.textContent = brl(totalSaidas);
+      caixaMenosSaidasEl.textContent = brl(caixaMenosSaidas);
+      diferencaEl.textContent = brl(diff);
+
+      const temCaixa = caixaSistemaEl.value.trim() !== "";
+      if (!temCaixa){
+        statusEl.className = "pill";
+        diferencaEl.className = "pill";
+        statusEl.textContent = "Digite o valor do caixa do sistema";
+        return;
+      }
+
+      statusEl.className = "pill " + (ok ? "ok" : "bad");
+      diferencaEl.className = "pill " + (ok ? "ok" : "bad");
+      statusEl.textContent = ok ? "BATEU ✅" : "NÃO BATEU ❌";
+    }
+
+    // =========================
+    // SAVE/LOAD
+    // =========================
+    function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+
+    function load(){
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw){
+        const obj = safeJSONParse(raw, null);
+        if (obj && typeof obj === "object") state = obj;
+      }
+
+      if (!state.notasValor) state.notasValor = {};
+      if (!state.moedasValor) state.moedasValor = {};
+      if (!Array.isArray(state.separados)) state.separados = [];
+      if (!Array.isArray(state.saidas)) state.saidas = [];
+
+      if (state.caixaSistema == null) state.caixaSistema = 0;
+      if (!state.dataFechamento) state.dataFechamento = todayLocalISODate();
+      if (state.operador == null) state.operador = "";
+      if (state.obs == null) state.obs = "";
+
+      // garantir chaves notas/moedas
+      NOTAS.forEach(v => { if (state.notasValor[String(v)] == null) state.notasValor[String(v)] = 0; });
+      MOEDAS.forEach(v => { if (state.moedasValor[String(v)] == null) state.moedasValor[String(v)] = 0; });
+
+      if (!state.separados.length){
+        state.separados = SEPARADOS_DEFAULT.map(x => ({ label:x.label, valor:0 }));
+      }
+    }
+
+    // =========================
+    // HISTÓRICO
+    // =========================
+    function loadHist(){
+      const raw = localStorage.getItem(HIST_KEY);
+      const arr = safeJSONParse(raw, []);
+      return Array.isArray(arr) ? arr : [];
+    }
+    function saveHist(arr){ try{ localStorage.setItem(HIST_KEY, JSON.stringify(arr)); }catch(e){} }
+
+    function buildFechamento(){
+      const c = getConferencia();
+      return {
+        id: uid(),
+        createdAt: nowISO(),
+        dataFechamento: state.dataFechamento || todayLocalISODate(),
+        operador: state.operador || "",
+        obs: state.obs || "",
+        ...c,
+        snapshot: JSON.parse(JSON.stringify(state))
+      };
+    }
+
+    function applyFechamento(f){
+      if (f && f.snapshot) state = JSON.parse(JSON.stringify(f.snapshot));
+    }
+
+    function renderHist(){
+      const hist = loadHist();
+      histBody.innerHTML = "";
+
+      if (!hist.length){
+        histEmpty.style.display = "block";
+        histTableWrap.style.display = "none";
+        return;
+      }
+
+      histEmpty.style.display = "none";
+      histTableWrap.style.display = "block";
+
+      const ordered = [...hist].sort((a,b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+      ordered.forEach((f) => {
+        const tr = document.createElement("tr");
+
+        const tdData = document.createElement("td");
+        tdData.textContent = f.dataFechamento || "-";
+
+        const tdOp = document.createElement("td");
+        tdOp.textContent = (f.operador && f.operador.trim()) ? f.operador.trim() : "-";
+
+        const tdStatus = document.createElement("td");
+        const pill = document.createElement("span");
+        pill.className = "pill " + (f.ok ? "ok" : "bad");
+        pill.textContent = f.ok ? "BATEU" : "NÃO BATEU";
+        tdStatus.appendChild(pill);
+
+        const tdA = document.createElement("td");
+        tdA.style.textAlign = "right";
+        const wrap = document.createElement("div");
+        wrap.className = "td-actions";
+
+        const bVer = document.createElement("button");
+        bVer.className = "smallbtn";
+        bVer.textContent = "Ver";
+        bVer.addEventListener("click", () => alert(resumo(f)));
+
+        const bImp = document.createElement("button");
+        bImp.className = "smallbtn";
+        bImp.textContent = "Imprimir";
+        bImp.addEventListener("click", () => imprimir(f));
+
+        const bReabrir = document.createElement("button");
+        bReabrir.className = "smallbtn ok";
+        bReabrir.textContent = "Reabrir";
+        bReabrir.addEventListener("click", () => {
+          if (!confirm("Reabrir este fechamento nos campos?")) return;
+          applyFechamento(f);
+          save();
+          initUI();
+          recalc();
+          window.scrollTo({ top:0, behavior:"smooth" });
+        });
+
+        const bDel = document.createElement("button");
+        bDel.className = "smallbtn danger";
+        bDel.textContent = "Excluir";
+        bDel.addEventListener("click", () => {
+          if (!confirm("Excluir este fechamento do histórico?")) return;
+          const hist2 = loadHist().filter(x => x.id !== f.id);
+          saveHist(hist2);
+          renderHist();
+        });
+
+        wrap.appendChild(bVer);
+        wrap.appendChild(bImp);
+        wrap.appendChild(bReabrir);
+        wrap.appendChild(bDel);
+
+        tdA.appendChild(wrap);
+
+        tr.appendChild(tdData);
+        tr.appendChild(tdOp);
+        tr.appendChild(tdStatus);
+        tr.appendChild(tdA);
+
+        histBody.appendChild(tr);
+      });
+    }
+
+    function resumo(f){
+      const lines = [
+        `Moreno Móveis — Fechamento`,
+        `Data: ${f.dataFechamento || "-"}`,
+        `Operador: ${(f.operador && f.operador.trim()) ? f.operador.trim() : "-"}`,
+        `------------------------------`,
+        `Dinheiro físico: ${brl(f.totalDinheiro)}`,
+        `Total saídas: ${brl(f.totalSaidas)}`,
+        `Caixa sistema: ${brl(f.caixaSistema)}`,
+        `Sistema - saídas: ${brl(f.caixaMenosSaidas)}`,
+        `Diferença: ${brl(f.diff)}`,
+        `Status: ${f.ok ? "BATEU ✅" : "NÃO BATEU ❌"}`
+      ];
+      if (f.obs && f.obs.trim()){
+        lines.push(`------------------------------`);
+        lines.push(`Obs: ${f.obs.trim()}`);
+      }
+      return lines.join("\n");
+    }
+
+    // =========================
+    // PRINT
+    // =========================
+    function imprimir(f){
+      if (!f){
+        syncInputsToState();
+        if (caixaSistemaEl.value.trim() === "") return alert("Digite o valor do caixa do sistema antes de imprimir.");
+        f = buildFechamento();
+      }
+
+      const op = (f.operador && f.operador.trim()) ? f.operador.trim() : "-";
+      const st = f.ok ? "BATEU ✅" : "NÃO BATEU ❌";
+
+      printArea.innerHTML = `
+        <div class="p-title">Moreno Móveis — Comprovante de Fechamento</div>
+        <div class="p-sub">Data: <b>${f.dataFechamento || "-"}</b> • Operador: <b>${escapeHTML(op)}</b></div>
+        <div class="p-box">
+          <div class="p-row"><span>Dinheiro físico</span><span><b>${brl(f.totalDinheiro)}</b></span></div>
+          <div class="p-row"><span>Total de saídas</span><span><b>${brl(f.totalSaidas)}</b></span></div>
+          <div class="p-hr"></div>
+          <div class="p-row"><span>Caixa do sistema</span><span><b>${brl(f.caixaSistema)}</b></span></div>
+          <div class="p-row"><span>Sistema − saídas</span><span><b>${brl(f.caixaMenosSaidas)}</b></span></div>
+          <div class="p-hr"></div>
+          <div class="p-row"><span>Diferença</span><span><b>${brl(f.diff)}</b></span></div>
+          <div class="p-row"><span>Status</span><span class="p-ok"><b>${st}</b></span></div>
+          ${ (f.obs && f.obs.trim()) ? `
+            <div class="p-hr"></div>
+            <div style="font-size:12px;"><b>Obs:</b> ${escapeHTML(f.obs.trim())}</div>
+          ` : `` }
+        </div>
+        <div class="p-sub" style="margin-top:12px;">
+          Gerado em: ${new Date(f.createdAt || Date.now()).toLocaleString("pt-BR")}
+        </div>
+      `;
+      window.print();
+    }
+
+    // =========================
+    // ACTIONS
+    // =========================
+    function syncInputsToState(){
+      state.dataFechamento = dataFechamentoEl.value || todayLocalISODate();
+      state.operador = operadorEl.value || "";
+      state.obs = obsEl.value || "";
+      state.caixaSistema = num(caixaSistemaEl.value);
+    }
+
+    function fechar(){
+      syncInputsToState();
+      if (caixaSistemaEl.value.trim() === "") return alert("Digite o valor do caixa do sistema antes de fechar.");
+
+      const f = buildFechamento();
+      const hist = loadHist();
+      hist.push(f);
+      saveHist(hist);
+      save();
+      renderHist();
+
+      alert(f.ok ? "Fechamento salvo ✅ (BATEU)" : "Fechamento salvo, mas NÃO BATEU ❌ (veja a diferença)");
+    }
+
+    function exportar(){
+      const hist = loadHist();
+      const blob = new Blob([JSON.stringify(hist, null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "historico-fechamentos-moreno-moveis.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================
+    // EVENTS
+    // =========================
+    document.getElementById("btnRecalcular").addEventListener("click", () => { syncInputsToState(); save(); recalc(); });
+
+    document.getElementById("btnSalvar").addEventListener("click", () => {
+      syncInputsToState();
+      save();
+      recalc();
+      alert("Salvo ✅");
+    });
+
+    document.getElementById("btnZerar").addEventListener("click", () => {
+      if (!confirm("Zerar tudo (estado atual)?")) return;
+
+      // zera valores
+      Object.keys(state.notasValor).forEach(k => state.notasValor[k] = 0);
+      Object.keys(state.moedasValor).forEach(k => state.moedasValor[k] = 0);
+      state.separados = state.separados.map(x => ({ label:x.label, valor:0 }));
+      state.saidas = [];
+      state.caixaSistema = 0;
+      state.dataFechamento = todayLocalISODate();
+      state.operador = "";
+      state.obs = "";
+
+      save();
+      initUI();
+      recalc();
+    });
+
+    document.getElementById("btnAddSeparado").addEventListener("click", () => {
+      const label = prompt("Nome desse valor separado? (ex.: 'R$ 2.000 separado')");
+      if (label == null) return;
+      state.separados.push({ label: label.trim() || "Valor separado", valor: 0 });
+      save();
+      renderSeparados();
+      recalc();
+    });
+
+    document.getElementById("btnAddSaida").addEventListener("click", () => {
+      const valor = num(saidaValorEl.value);
+      if (!(valor > 0)) return alert("Digite um valor de saída válido.");
+      const desc = saidaDescEl.value || "";
+      state.saidas.push({ desc, valor: Math.round(valor*100)/100 });
+      saidaDescEl.value = "";
+      saidaValorEl.value = "";
+      save();
+      renderSaidas();
+      recalc();
+      saidaDescEl.focus();
+    });
+
+    document.getElementById("btnLimparSaidas").addEventListener("click", () => {
+      if (!confirm("Limpar todas as saídas?")) return;
+      state.saidas = [];
+      save();
+      renderSaidas();
+      recalc();
+    });
+
+    caixaSistemaEl.addEventListener("input", () => { state.caixaSistema = num(caixaSistemaEl.value); save(); recalc(); });
+    dataFechamentoEl.addEventListener("input", () => { state.dataFechamento = dataFechamentoEl.value; save(); });
+    operadorEl.addEventListener("input", () => { state.operador = operadorEl.value; save(); });
+    obsEl.addEventListener("input", () => { state.obs = obsEl.value; save(); });
+
+    saidaValorEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("btnAddSaida").click();
+    });
+
+    document.getElementById("btnFechar").addEventListener("click", () => { fechar(); recalc(); });
+    document.getElementById("btnFechar2").addEventListener("click", () => { fechar(); recalc(); });
+
+    document.getElementById("btnImprimirAgora").addEventListener("click", () => imprimir(null));
+    document.getElementById("btnImprimirAgora2").addEventListener("click", () => imprimir(null));
+    document.getElementById("btnExportar").addEventListener("click", exportar);
+
+    // =========================
+    // INIT UI
+    // =========================
+    function initUI(){
+      renderNotasValor();
+      renderMoedasValor();
+      renderSeparados();
+      renderSaidas();
+
+      dataFechamentoEl.value = state.dataFechamento || todayLocalISODate();
+      operadorEl.value = state.operador || "";
+      obsEl.value = state.obs || "";
+      caixaSistemaEl.value = (state.caixaSistema && state.caixaSistema > 0) ? state.caixaSistema : "";
+    }
+
+    function load(){
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw){
+        const obj = safeJSONParse(raw, null);
+        if (obj && typeof obj === "object") state = obj;
+      }
+
+      if (!state.notasValor) state.notasValor = {};
+      if (!state.moedasValor) state.moedasValor = {};
+      if (!Array.isArray(state.separados)) state.separados = [];
+      if (!Array.isArray(state.saidas)) state.saidas = [];
+
+      if (state.caixaSistema == null) state.caixaSistema = 0;
+      if (!state.dataFechamento) state.dataFechamento = todayLocalISODate();
+      if (state.operador == null) state.operador = "";
+      if (state.obs == null) state.obs = "";
+
+      NOTAS.forEach(v => { if (state.notasValor[String(v)] == null) state.notasValor[String(v)] = 0; });
+      MOEDAS.forEach(v => { if (state.moedasValor[String(v)] == null) state.moedasValor[String(v)] = 0; });
+
+      if (!state.separados.length){
+        state.separados = SEPARADOS_DEFAULT.map(x => ({ label:x.label, valor:0 }));
+      }
+    }
+
+    function init(){
+      load();
+      initUI();
+      renderHist();
+      recalc();
+    }
+
+    init();
+  </script>
+</body>
+</html>
